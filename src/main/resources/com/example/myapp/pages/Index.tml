@@ -1,0 +1,23 @@
+<html t:type="layout" title="Employee Management | myapp"
+      xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4">Welcome to the Employee Management System</h1>
+        <p class="lead">
+            This system allows you to manage employees, view employee details, and maintain records efficiently.
+        </p>
+        <hr class="my-4" />
+
+        <p class="mt-4">
+            Please use the navigation bar above to sign in and access the employee dashboard.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+
+<head>
+    <meta charset="utf-8"/>
+    <title>${title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="shortcut icon" href="${asset:context:/favicon.ico}"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+        </script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<!-- FULL-WIDTH NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <t:pagelink page="index" class="navbar-brand">EMS</t:pagelink>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                data-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <t:loop source="pageNames" value="pageName">
+                    <li class="nav-item">
+                        <t:pagelink page="prop:pageName"
+                                    class="nav-link">${pageName}</t:pagelink>
+                    </li>
+                </t:loop>
+            </ul>
+
+            <t:if test="loggedIn">
+                <t:pagelink page="Logout" class="btn btn-warning">Logout</t:pagelink>
+            </t:if>
+
+            <t:if test="!loggedIn">
+                <t:pagelink page="Login" class="btn btn-light">Sign in</t:pagelink>
+            </t:if>
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT (flex-grow:1 makes it push footer down) -->
+<main class="flex-grow-1">
+    <div class="container mt-4">
+        <t:alerts/>
+        <t:body />
+    </div>
+</main>
+
+<!-- FULL-WIDTH FOOTER (stays at bottom) -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    Employee Management System © ${year}
+</footer>
+
+</body>
+
+</html>

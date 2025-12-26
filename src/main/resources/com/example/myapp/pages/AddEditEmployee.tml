@@ -1,0 +1,55 @@
+<html t:type="layout" title="AddEditEmployee"
+      xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+<body>
+
+<div class="container mt-4">
+
+    <h2>${pageTitle}</h2>
+
+    <t:form t:id="employeeForm" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <t:textfield t:value="name" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label>Age</label>
+            <t:textfield t:value="age" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <t:textfield t:value="address" class="form-control"/>
+        </div>
+
+        <!-- ✔ SIMPLE GENDER FIELD -->
+        <div class="mb-3">
+            <label>Gender (M/F)</label>
+            <t:textfield t:value="gender"
+                         placeholder="Enter M or F"
+                         class="form-control"/>
+        </div>
+
+        <!-- ✔ WORKING DATE FIELD -->
+        <div class="mb-3">
+            <label>Date of Birth</label>
+            <t:html5datefield t:value="dob" format="dd-MM-yyyy" class="form-control"/>
+        </div>
+
+        <!-- ✔ UPLOAD FIELD -->
+        <div class="mb-3">
+            <label>Upload Employee Image</label>
+            <t:upload t:value="uploadedImage" class="form-control"/>
+        </div>
+
+        <t:submit class="btn btn-primary" value="Save"/>
+    </t:form>
+
+    <hr/>
+    <t:pagelink page="EmployeeList" class="btn btn-secondary">Back to List</t:pagelink>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<html t:type="layout" title="Employee Details"
+      xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+
+
+<body class="container mt-4">
+
+    <h2>Employee Details</h2>
+    <!-- Birthday Banner Component -->
+    <t:empbday employee="employee"/>
+
+    <div class="mb-3">
+        <strong>Name:</strong> ${employee.name} <br/>
+        <strong>Age:</strong> ${employee.age} <br/>
+        <strong>Address:</strong> ${employee.address} <br/>
+        <strong>Role:</strong> ${employee.role.name}
+    </div>
+
+    <!-- ActionLink → IMAGE POPUP -->
+    <t:actionlink t:id="showimage" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#imgModal">
+        IMAGE
+    </t:actionlink>
+
+    <!-- EventLink → PROMOTE -->
+    <t:if test="isAdmin">
+        <t:eventlink event="promote" context="employee.id" class="btn btn-warning ms-2">
+            PROMOTE
+        </t:eventlink>
+    </t:if>
+
+    <!-- PageLink → CLOSE -->
+    <div class="mt-2">
+    <t:pagelink page="EmployeeList" class="btn btn-secondary">
+        Back
+    </t:pagelink>
+    </div>
+
+
+    <!-- Bootstrap Image Modal -->
+    <div class="modal fade" id="imgModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3 text-center">
+
+          <img src="${imagePathSafe}"
+               class="img-fluid rounded mb-3" alt="Employee Image" />
+
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>

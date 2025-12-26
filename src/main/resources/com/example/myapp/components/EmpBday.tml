@@ -1,0 +1,8 @@
+<html xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+
+<t:if test="birthday">
+    <t:wishbanner employeeName="employee.name"
+                  gender="employee.gender"/>
+</t:if>
+
+</html>

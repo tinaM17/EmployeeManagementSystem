@@ -1,0 +1,10 @@
+<html xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd">
+
+<div class="p-3 mt-2 mb-2 text-center"
+     style="background-color:${bannerColor}; border-radius:10px; font-size:20px;">
+
+    🎉 Happy Birthday, ${employeeName}! 🎉
+
+</div>
+
+</html>

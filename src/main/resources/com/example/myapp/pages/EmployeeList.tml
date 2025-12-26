@@ -1,0 +1,55 @@
+<html t:type="layout" title="EmployeeList | myapp"
+      xmlns:t="http://tapestry.apache.org/schema/tapestry_5_4.xsd"
+      xmlns:p="tapestry:parameter">
+
+<body>
+
+<!-- Header with Add Employee button on right -->
+<div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+    <h2 class="m-0">Employee List</h2>
+
+    <t:pagelink page="AddEditEmployee" class="btn btn-success">
+        + Add Employee
+    </t:pagelink>
+</div>
+
+
+<t:grid source="employees"
+        row="employee"
+        include="id,name,age"
+        add="actions"
+        reorder="id,name,age,actions">
+
+    <!-- ID Column -->
+    <p:idCell>
+        <t:pagelink page="EmployeeDetails" context="employee.id">
+            ${employee.id}
+        </t:pagelink>
+    </p:idCell>
+
+    <!-- Actions column -->
+    <p:actionsCell>
+        <!-- ⭐ EDIT BUTTON with permission check -->
+                <t:if test="canEdit">
+                    <t:pagelink page="AddEditEmployee"
+                                context="employee.id"
+                                class="btn btn-sm btn-outline-primary me-2">
+                        Edit
+                    </t:pagelink>
+                </t:if>
+
+     <t:if test="canDelete">
+         <t:eventlink event="delete" context="employee.id"
+                      class="btn btn-sm btn-outline-danger"
+                      onclick="return confirm('Are you sure you want to delete this employee?');">
+             Delete
+         </t:eventlink>
+     </t:if>
+
+
+    </p:actionsCell>
+
+</t:grid>
+
+</body>
+</html>
